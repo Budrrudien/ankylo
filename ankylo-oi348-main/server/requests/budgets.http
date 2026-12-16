@@ -1,0 +1,23 @@
+### All budgets
+GET http://localhost:3002/api/budgets
+
+### Create a Rent budget for October 2026
+POST http://localhost:3002/api/budgets
+Content-Type: application/json
+
+{ "category_id": 2, "period_month": 10, "period_year": 2026, "amount_limit": 7000 }
+
+### Same category and month again: should return 400 (UNIQUE)
+POST http://localhost:3002/api/budgets
+Content-Type: application/json
+
+{ "category_id": 2, "period_month": 10, "period_year": 2026, "amount_limit": 7000 }
+
+### Edit budget 4
+PUT http://localhost:3002/api/budgets/4
+Content-Type: application/json
+
+{ "category_id": 2, "period_month": 10, "period_year": 2026, "amount_limit": 6800 }
+
+### Delete budget 4 (should return 204)
+DELETE http://localhost:3002/api/budgets/4

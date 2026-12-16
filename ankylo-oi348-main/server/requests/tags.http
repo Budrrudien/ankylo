@@ -1,0 +1,32 @@
+### All tags
+GET http://localhost:3002/api/tags
+
+### Create a tag (color is optional)
+POST http://localhost:3002/api/tags
+Content-Type: application/json
+
+{ "name": "Work" }
+
+### Same name again: should return 400 (UNIQUE)
+POST http://localhost:3002/api/tags
+Content-Type: application/json
+
+{ "name": "Work" }
+
+### Edit tag 4
+PUT http://localhost:3002/api/tags/4
+Content-Type: application/json
+
+{ "name": "Work", "color": "#000000" }
+
+### Tag transaction 2 with tag 4
+POST http://localhost:3002/api/transaction_tags
+Content-Type: application/json
+
+{ "transaction_id": 2, "tag_id": 4 }
+
+### Remove tag 4 from transaction 2 (should return 204)
+DELETE http://localhost:3002/api/transaction_tags/2/4
+
+### Delete tag 4 (its links are removed automatically)
+DELETE http://localhost:3002/api/tags/4

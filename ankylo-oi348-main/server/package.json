@@ -1,0 +1,19 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+"scripts": {
+  "dev": "node --watch index.js",
+  "start": "node index.js",
+  "seed": "node seed.js"
+},
+  "keywords": [],
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.9",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+
+}

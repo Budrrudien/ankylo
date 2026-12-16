@@ -1,0 +1,20 @@
+### All accounts
+GET http://localhost:3002/api/accounts
+
+### Create an account (current_balance = opening balance)
+POST http://localhost:3002/api/accounts
+Content-Type: application/json
+
+{ "name": "Credit card", "type": "credit card", "current_balance": -1200 }
+
+### Rename account 4 and archive it
+PUT http://localhost:3002/api/accounts/4
+Content-Type: application/json
+
+{ "name": "Visa", "type": "credit card", "is_archived": true }
+
+### Missing name: should return 400
+POST http://localhost:3002/api/accounts
+Content-Type: application/json
+
+{ "type": "cash" }

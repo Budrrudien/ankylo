@@ -1,0 +1,13 @@
+POST http://localhost:3002/api/transactions
+Content-Type: application/json
+
+{ "date": "2026-10-14", "amount": 50, "description": "Coffee", "account_id": 3, "category_id": 5 }
+
+### Edit transaction 6: 80 on Checking instead of 50 on Cash
+PUT http://localhost:3002/api/transactions/6
+Content-Type: application/json
+
+{ "date": "2026-10-14", "amount": 80, "description": "Coffee", "account_id": 1, "category_id": 5 }
+
+### Delete transaction 6 (should return 204)
+DELETE http://localhost:3002/api/transactions/6

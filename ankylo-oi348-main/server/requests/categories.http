@@ -1,0 +1,20 @@
+### All categories
+GET http://localhost:3002/api/categories
+
+### Create an income category
+POST http://localhost:3002/api/categories
+Content-Type: application/json
+
+{ "name": "Freelance", "type": "income" }
+
+### Rename category 6 and archive it (type cannot be changed)
+PUT http://localhost:3002/api/categories/6
+Content-Type: application/json
+
+{ "name": "Side income", "is_archived": true }
+
+### Invalid type: should return 400
+POST http://localhost:3002/api/categories
+Content-Type: application/json
+
+{ "name": "Bad", "type": "other" }

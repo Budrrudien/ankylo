@@ -1,0 +1,14 @@
+### Move 300 from Checking (1) to Cash (3): Checking -300, Cash +300
+POST http://localhost:3002/api/transfers
+Content-Type: application/json
+
+{ "date": "2026-10-15", "amount": 300, "description": "Cash withdrawal", "source_account_id": 1, "destination_account_id": 3 }
+
+### Same account twice: should return 400
+POST http://localhost:3002/api/transfers
+Content-Type: application/json
+
+{ "date": "2026-10-15", "amount": 300, "description": "Bad", "source_account_id": 1, "destination_account_id": 1 }
+
+### Check balances
+GET http://localhost:3002/api/accounts

@@ -1,0 +1,17 @@
+### All goals
+GET http://localhost:3002/api/goals
+
+### Create a goal
+POST http://localhost:3002/api/goals
+Content-Type: application/json
+
+{ "account_id": 2, "name": "Car", "target_amount": 50000, "target_date": "2027-12-31" }
+
+### Edit goal 3
+PUT http://localhost:3002/api/goals/3
+Content-Type: application/json
+
+{ "account_id": 2, "name": "Car deposit", "target_amount": 40000, "target_date": "2027-06-30" }
+
+### Delete goal 3 (should return 204)
+DELETE http://localhost:3002/api/goals/3
