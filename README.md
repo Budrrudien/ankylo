@@ -1,4 +1,4 @@
-# Ankylo — Personal Budgeting Application
+# Ankylo —  Budgeting Application
 
 A full-stack final year university budgeting application built to help users track expenses, manage budgets, set savings goals, and visualize personal finances through a clean, intuitive interface.
 
